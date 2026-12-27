@@ -12,8 +12,22 @@ import type {
   StudyResource,
 } from "@/types";
 
-export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+function resolveApiBase(): string {
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (configured && !configured.includes("localhost:8000")) {
+    return configured.replace(/\/+$/, "");
+  }
+  if (
+    typeof window !== "undefined" &&
+    (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1")
+  ) {
+    return "http://127.0.0.1:8001/api/v1";
+  }
+  return "https://dev-learn-backend.vercel.app/api/v1";
+}
+
+export const API_BASE = resolveApiBase();
 
 export const API_ORIGIN = API_BASE.replace(/\/api\/v1\/?$/, "");
 
