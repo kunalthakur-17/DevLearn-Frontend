@@ -29,9 +29,6 @@ export function Footer() {
           <Link href="/categories" className="hover:text-indigo-600 dark:hover:text-white transition">
             Categories
           </Link>
-          <Link href="/admin" className="hover:text-indigo-600 dark:hover:text-white transition">
-            Admin
-          </Link>
         </div>
       </div>
     </footer>

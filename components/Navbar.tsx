@@ -7,17 +7,14 @@ import {
   Code2,
   Menu,
   Moon,
-  ShieldCheck,
   Sun,
   X,
 } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
-import { useAuth } from "@/hooks/useAuth";
 
 export function Navbar() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
-  const { admin } = useAuth();
   const [open, setOpen] = useState(false);
 
   const navItems = [
@@ -79,18 +76,6 @@ export function Navbar() {
             )}
           </button>
 
-          <Link
-            href="/admin"
-            className={`hidden sm:inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${
-              admin
-                ? "border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
-                : "border-slate-200 bg-white text-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-500/50 dark:hover:text-indigo-300"
-            }`}
-          >
-            <ShieldCheck className="h-4 w-4" />
-            Admin
-          </Link>
-
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -114,13 +99,6 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/admin"
-            onClick={() => setOpen(false)}
-            className="block rounded-lg px-3 py-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400"
-          >
-            Admin Panel (/admin)
-          </Link>
         </div>
       )}
     </header>

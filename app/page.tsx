@@ -224,11 +224,7 @@ export default function HomePage() {
           </div>
         ) : articles.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-            No articles found yet. Ensure the FastAPI backend is running or add content in{" "}
-            <Link href="/admin" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-              /admin
-            </Link>
-            .
+            No articles found yet. Check back soon for new tutorials and guides.
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
