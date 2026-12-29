@@ -18,6 +18,10 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
+/**
+ * Provides admin authentication state across /admin pages.
+ * Public visitors never need to sign in to browse, comment, like, or download.
+ */
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [admin, setAdmin] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
@@ -33,6 +37,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const me = await authService.me();
       setAdmin(me);
     } catch {
+      // Clear expired or invalid tokens so the admin login gate renders cleanly
       clearStoredToken();
       setAdmin(null);
     } finally {
