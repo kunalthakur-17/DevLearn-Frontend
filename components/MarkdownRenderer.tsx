@@ -60,7 +60,12 @@ function renderInline(text: string): React.ReactNode[] {
   });
 }
 
+/**
+ * Render tutorial Markdown with copyable fenced code blocks, headings, lists,
+ * and inline bold/code formatting without requiring an external HTML sanitizer.
+ */
 export function MarkdownRenderer({ content }: { content: string }) {
+  // Split fenced ```code``` sections first so inner blank lines stay intact
   const blocks = content.split(/(```[\s\S]*?```)/g);
 
   return (

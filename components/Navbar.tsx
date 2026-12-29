@@ -25,6 +25,7 @@ export function Navbar() {
     { href: "/resources", label: "Resources" },
   ];
 
+  // Compare base path without query string so ?content_type=... links highlight correctly
   const isActive = (href: string) => {
     const base = href.split("?")[0];
     if (base === "/") return pathname === "/";
