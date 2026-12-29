@@ -12,6 +12,10 @@ import type {
   StudyResource,
 } from "@/types";
 
+/**
+ * Resolve the FastAPI base URL for local dev vs deployed Vercel environments.
+ * Ignores stale localhost:8000 overrides when running locally on port 8001.
+ */
 function resolveApiBase(): string {
   const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
   if (configured && !configured.includes("localhost:8000")) {
@@ -59,6 +63,10 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+/**
+ * Shared fetch wrapper that attaches the stored admin Bearer token when present
+ * and preserves browser-generated multipart boundaries for FormData uploads.
+ */
 async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getStoredToken();
   const isFormData =
