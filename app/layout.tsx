@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     "Free programming tutorials, technical articles, interview preparation guides, and downloadable study resources — no registration required.",
 };
 
+// Applied synchronously in <head> before React hydration to prevent theme flicker
 const themeInitScript = `
 (function() {
   try {
